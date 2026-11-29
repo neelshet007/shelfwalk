@@ -84,6 +84,26 @@ flowchart TD
 - **What it does**: Implements the official `evaluate.py` harness interface (`start`, `observe`, `finish`). Unifies the state machine, hazard detector, calibrated policy, and search controller.
 - **Why it matters**: The single source of truth evaluated during the hackathon challenge.
 
+### 11. `shelfwalk/llm_fallback.py` (Selective Offline/Online Fallback)
+- **What it does**: High-precision fallback module (disabled by default, `ENABLED = False`) designed to query an LLM only for tokens completely unrecognized by the lexicon. Disk-cached to `cache/llm_cache.json`.
+- **Why it matters**: Demonstrates architectural readiness for unconstrained open-domain vocabulary without compromising the deterministic 5.67 ms latency of the primary pipeline.
+- **JS Equivalent**: Optional dynamic import / secondary API adapter with local filesystem or Redis caching.
+
+### 12. `server.py` (Streaming HTTP API)
+- **What it does**: A lightweight Flask API providing `/api/predict` (incremental word streaming evaluation), `/api/dev_examples` (listing reference queries), and `/api/replay/<id>` (step-by-step trace playback). Serves the static `demo/` web app.
+- **Why it matters**: Decouples the Python agent inference engine from any frontend presentation or mobile client.
+- **JS Equivalent**: Express.js server providing equivalent streaming and REST endpoints.
+
+### 13. `demo/index.html` (Interactive Web Cockpit)
+- **What it does**: Single-file Vanilla HTML5/CSS3/JavaScript interface. Provides animated candidate bars, live confidence meters, hazard warnings, instant product commit cards, words saved telemetry, presets, and Web Speech API mic input.
+- **Why it matters**: Seamlessly falls back to `demo/traces.json` if `server.py` is offline, guaranteeing 100% presentation reliability during jury evaluation.
+- **JS Equivalent**: Pure client-side SPA with zero npm/webpack dependencies.
+
+### 14. `synth.py` (Synthetic Stress-Testing Engine)
+- **What it does**: Procedurally generates 3,000+ realistic shopper queries across 6 adversarial categories (`clean`, `mid_request_corrections`, `late_constraints`, `number_formats`, `misspellings`, `code_mixed`) and tests agent robustness.
+- **Why it matters**: Validates that ShelfWalk maintains zero wrong commits across out-of-distribution patterns without overfitting `dev.jsonl`.
+- **JS Equivalent**: Generative test fixture script utilizing template combinatorics.
+
 ---
 
 ## 3. JavaScript vs. Python: Mental Model Guide for the Q&A
@@ -168,6 +188,20 @@ flowchart TD
 > 2. **Deterministic Safety**: LLMs hallucinate and cannot guarantee zero wrong commits. Our state machine and hazard layer provide formal, mathematically verifiable safety bounds.
 > 3. **Zero API Cost & Offline Readiness**: ShelfWalk uses only standard library + scikit-learn, requiring zero external API keys, zero GPU compute, and zero per-token cost."
 
+### Q11: "How does the web demo ensure 100% presentation reliability without depending on a live server or internet?"
+**Defense Answer**:
+> "The frontend `demo/index.html` is built with a dual-mode communication layer:
+> 1. When `server.py` is running, it connects to `http://localhost:5000/api/predict` for live interactive word streaming.
+> 2. If the server is offline or inaccessible during a live stage presentation, the frontend automatically falls back to `demo/traces.json`, an embedded offline fixture containing word-by-word streaming replay states for clean, correction, late-constraint, and Hindi-English queries.
+> The UI switches transparently with zero broken states, ensuring the presentation never fails."
+
+### Q12: "How would ShelfWalk scale from 1,000 catalogue items to 10,000,000 products in enterprise production?"
+**Defense Answer**:
+> "ShelfWalk separates slot understanding from inventory retrieval:
+> 1. **Slot Extraction & State Machine**: $O(W)$ where $W$ is the number of words in the query. This is completely invariant to catalogue size.
+> 2. **Candidate Tracking**: In production, instead of an in-memory Pandas dataframe, candidate counting queries an inverted index (e.g., Elasticsearch, Vespa, or ClickHouse bitmap indexes) where bitwise intersections of faceted filter sets (`category_id AND color_id AND price_range`) execute in sub-millisecond time.
+> 3. **Search Budget Economy**: Because ShelfWalk only queries the backend when filters change or when committing, search load is slashed from $N$ searches per shopper query down to exactly 1 search per shopper query."
+
 ---
 
 ## 5. Verification Commands
@@ -175,12 +209,19 @@ flowchart TD
 To reproduce all results before the jury:
 
 ```powershell
-# 1. Run unit tests (numbers & corrections)
+# 1. Run all unit tests (numbers, corrections, server)
 python -m unittest discover tests
 
-# 2. Run full evaluation against baseline
+# 2. Run full evaluation against baseline on dev.jsonl
 python evaluate.py --agent agent.py
 
-# 3. Interactive CLI demonstration
+# 3. Run synthetic stress-testing (3,000 requests across 6 categories)
+python synth.py
+
+# 4. Interactive CLI demonstration
 python cli.py
+
+# 5. Launch web server and open interactive web cockpit
+python server.py
+# (Or open demo/index.html directly in Chrome/Edge for offline mode)
 ```

@@ -127,12 +127,14 @@ def get_hazards(
     # HAZARD 4: Candidate collapsed to 1 but correction/late constraint is plausible
     # -----------------------------------------------------------------------
     if cand_count == 1:
-        # Check if shopper has entered conversational closure
+        # Check if shopper has entered conversational closure at the tail of the stream
         # (e.g. "for a wedding", "if you have it", "thanks", "please", "chahiye", "for my")
+        tail_words = [w.lower().strip(".,;:!?") for w in words[-3:]]
+        tail_text = " ".join(words[-3:]).lower()
         has_closure = (
-            any(last_word.startswith(trig) for trig in CLOSING_TRIGGERS)
-            or any(w.lower().strip(".,;:!?") in CLOSING_TRIGGERS for w in words[-3:])
-            or any(trig in text for trig in ("for my", "for a", "as a", "if you", "if available", "nothing too", "need it", "thanks", "please"))
+            any(last_word.startswith(trig) for trig in CLOSING_TRIGGERS if trig != "please")
+            or any(w in CLOSING_TRIGGERS for w in tail_words)
+            or any(trig in tail_text for trig in ("for my", "for a", "as a", "if you", "if available", "nothing too", "need it", "thanks", "please", "urgent", "asap"))
         )
 
         # In dev data, queries without closure have high risk of mid-stream correction

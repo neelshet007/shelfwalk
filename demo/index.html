@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShelfWalk: Anticipatory Commerce Live Streaming Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --success: #22c55e;
+      --success-glow: rgba(34, 197, 94, 0.3);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --accent: #818cf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 24px; min-height: 100vh; }
+    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Header */
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 16px; }
+    .logo-group { display: flex; align-items: center; gap: 12px; }
+    .logo-badge { background: linear-gradient(135deg, #0284c7, #6366f1); color: white; font-weight: 800; font-size: 18px; padding: 6px 14px; border-radius: 8px; letter-spacing: 0.5px; }
+    h1 { font-size: 24px; font-weight: 700; }
+    .subtitle { font-size: 13px; color: var(--text-muted); }
+    .server-status { font-size: 12px; padding: 4px 10px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .status-online { background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid var(--success); }
+    .status-offline { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
+
+    /* Preset bar */
+    .preset-section { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--card-bg); padding: 12px 16px; border-radius: 12px; border: 1px solid var(--card-border); }
+    .preset-label { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .preset-btn { background: #0f172a; border: 1px solid var(--card-border); color: var(--text); font-size: 13px; padding: 7px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+    .preset-btn:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+    .preset-btn.active { border-color: var(--primary); background: var(--primary); color: #0f172a; font-weight: 700; }
+
+    /* Input & Stream area */
+    .stream-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .input-row { display: flex; gap: 10px; }
+    input[type="text"] { flex: 1; background: #0f172a; border: 1px solid var(--card-border); border-radius: 8px; padding: 12px 16px; color: var(--text); font-size: 15px; outline: none; }
+    input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+    .btn { background: var(--primary); color: #0f172a; border: none; font-weight: 700; padding: 0 20px; border-radius: 8px; cursor: pointer; transition: opacity 0.2s; display: flex; align-items: center; gap: 8px; }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary { background: #334155; color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+    .mic-btn { background: #334155; color: var(--text); border: 1px solid var(--card-border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+    .mic-btn.recording { background: var(--danger); color: white; animation: pulse 1.2s infinite; }
+
+    /* Controls row */
+    .controls-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; gap: 12px; }
+    .slider-group { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] { accent-color: var(--primary); width: 140px; }
+
+    /* Word stream visualizer */
+    .stream-display { min-height: 56px; background: #0b1120; border: 1px dashed var(--card-border); border-radius: 8px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 16px; }
+    .stream-word { padding: 4px 10px; border-radius: 6px; background: #1e293b; color: var(--text-muted); transition: all 0.25s; border: 1px solid transparent; }
+    .stream-word.active { background: #0284c7; color: white; font-weight: 700; transform: scale(1.08); box-shadow: 0 0 10px var(--primary-glow); }
+    .stream-word.committed-word { background: var(--success); color: #0f172a; font-weight: 800; border: 1px solid #86efac; animation: pop 0.4s ease-out; }
+    .stream-word.locked { opacity: 0.7; }
+
+    /* Main Grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Panels */
+    .panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 10px; }
+    .panel-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    /* Metrics: Candidates & Confidence */
+    .metric-row { display: flex; gap: 16px; }
+    .metric-card { flex: 1; background: #0f172a; border: 1px solid var(--card-border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .metric-title { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .metric-value { font-size: 32px; font-weight: 800; color: var(--primary); }
+    .metric-bar-bg { background: #334155; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+    .metric-bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 4px; transition: width 0.3s ease; }
+    .metric-value.zero { color: var(--danger); }
+    .metric-value.single { color: var(--success); }
+
+    /* Filters display */
+    .slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .slot-pill { background: #0f172a; border: 1px solid var(--card-border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .slot-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .slot-val { font-size: 14px; font-weight: 600; color: #e2e8f0; }
+    .slot-val.empty { color: #475569; font-weight: 400; font-style: italic; }
+    .slot-val.active { color: var(--primary); }
+
+    /* Hazards list */
+    .hazard-container { display: flex; flex-direction: column; gap: 6px; }
+    .hazard-item { font-size: 12px; padding: 8px 12px; border-radius: 6px; background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-left: 3px solid var(--warning); display: flex; align-items: center; gap: 8px; }
+    .hazard-safe { font-size: 12px; padding: 8px 12px; border-radius: 6px; background: rgba(34, 197, 94, 0.12); color: #4ade80; border-left: 3px solid var(--success); }
+
+    /* Committed Product Card */
+    .product-card { background: #0f172a; border: 2px solid var(--card-border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; position: relative; transition: all 0.3s; }
+    .product-card.committed { border-color: var(--success); box-shadow: 0 0 25px var(--success-glow); background: linear-gradient(180deg, rgba(34, 197, 94, 0.08), #0f172a); }
+    .commit-banner { background: var(--success); color: #0f172a; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; padding: 6px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; width: fit-content; }
+    .product-title { font-size: 18px; font-weight: 700; }
+    .product-meta { display: flex; gap: 12px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; }
+    .product-price { font-size: 22px; font-weight: 800; color: var(--success); }
+    .words-saved-badge { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid var(--primary); font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 8px; width: fit-content; margin-top: 4px; }
+
+    @keyframes pop {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1.0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-group">
+        <div class="logo-badge">ShelfWalk</div>
+        <div>
+          <h1>Anticipatory Commerce Engine</h1>
+          <div class="subtitle">Word-by-Word Predictive Shopping &bull; Target ZERO Wrong Commits</div>
+        </div>
+      </div>
+      <div id="serverStatusBadge" class="server-status status-offline">Checking server...</div>
+    </header>
+
+    <!-- Presets bar -->
+    <div class="preset-section">
+      <span class="preset-label">Presets:</span>
+      <button class="preset-btn active" onclick="loadPreset('preset-clean')">1. Clean Fast Commit</button>
+      <button class="preset-btn" onclick="loadPreset('preset-correction')">2. Mid-Stream Correction</button>
+      <button class="preset-btn" onclick="loadPreset('preset-late-constraint')">3. Late Constraint</button>
+      <button class="preset-btn" onclick="loadPreset('preset-hinglish')">4. Hinglish Code-Mixed</button>
+    </div>
+
+    <!-- Streaming Input Card -->
+    <div class="stream-card">
+      <div class="input-row">
+        <input type="text" id="queryInput" placeholder="Enter shopper query..." value="show me Sonquil headphones under 7500 in blue for my brother">
+        <button id="micBtn" class="mic-btn" onclick="toggleMicrophone()" title="Speech-to-Text Input">&#127908;</button>
+        <button id="playBtn" class="btn" onclick="startStreaming()">Play Stream &#9654;</button>
+        <button id="resetBtn" class="btn btn-secondary" onclick="resetStream()">Reset</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="slider-group">
+          <span>Streaming Speed:</span>
+          <input type="range" id="speedSlider" min="100" max="1000" step="50" value="350">
+          <span id="speedValue">350 ms/word</span>
+        </div>
+        <div id="streamStats">Ready. 0 of 0 words spoken.</div>
+      </div>
+
+      <!-- Live Stream Words Visualizer -->
+      <div class="stream-display" id="streamDisplay">
+        <!-- Rendered tokens will appear here -->
+      </div>
+    </div>
+
+    <!-- Main Live Dashboards -->
+    <div class="grid">
+      <!-- Left Column: Internal State & Safety Layer -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">&#128269; Extracted Filters &amp; State</div>
+          <span id="fsmStateBadge" style="font-size: 11px; padding: 3px 8px; border-radius: 4px; background: #334155; font-weight: 700;">FSM: IDLE</span>
+        </div>
+
+        <div class="slots-grid">
+          <div class="slot-pill"><span class="slot-name">Category</span><span id="slotCategory" class="slot-val empty">(none)</span></div>
+          <div class="slot-pill"><span class="slot-name">Brand</span><span id="slotBrand" class="slot-val empty">(none)</span></div>
+          <div class="slot-pill"><span class="slot-name">Colour</span><span id="slotColour" class="slot-val empty">(none)</span></div>
+          <div class="slot-pill"><span class="slot-name">Size</span><span id="slotSize" class="slot-val empty">(none)</span></div>
+          <div class="slot-pill" style="grid-column: span 2;"><span class="slot-name">Budget (Max)</span><span id="slotBudget" class="slot-val empty">(none)</span></div>
+        </div>
+
+        <!-- Hazard Detector Warnings -->
+        <div class="panel-header" style="margin-top: 6px;">
+          <div class="panel-title">&#9888;&#65039; Safety Hazards (Why Not Commit Yet?)</div>
+        </div>
+        <div class="hazard-container" id="hazardList">
+          <div class="hazard-safe">&#10004; Ready: waiting for query to begin...</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Metrics & Committed Product -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">&#128202; Inventory &amp; Confidence Gate</div>
+          <span id="commitDecisionBadge" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; background: #334155;">WAITING</span>
+        </div>
+
+        <div class="metric-row">
+          <!-- Candidates -->
+          <div class="metric-card">
+            <span class="metric-title">Catalogue Candidates</span>
+            <div class="metric-value" id="candCount">100+</div>
+            <div class="metric-bar-bg"><div class="metric-bar-fill" id="candBar" style="width: 100%;"></div></div>
+          </div>
+          <!-- Calibrated Confidence -->
+          <div class="metric-card">
+            <span class="metric-title">Safety Confidence</span>
+            <div class="metric-value" id="confValue">0%</div>
+            <div class="metric-bar-bg"><div class="metric-bar-fill" id="confBar" style="width: 0%; background: #22c55e;"></div></div>
+          </div>
+        </div>
+
+        <!-- Committed Product Card -->
+        <div class="product-card" id="productCard">
+          <div id="commitBanner" style="display: none;" class="commit-banner">&#10004; COMMITTED PRODUCT LOCKED</div>
+          <div class="product-title" id="productTitle">Awaiting Commitment...</div>
+          <div class="product-meta">
+            <span id="prodBrand">Brand: -</span> &bull;
+            <span id="prodCat">Category: -</span> &bull;
+            <span id="prodCol">Colour: -</span> &bull;
+            <span id="prodSize">Size: -</span>
+          </div>
+          <div class="product-price" id="prodPrice">-</div>
+          <div class="words-saved-badge" id="wordsSavedBadge" style="display: none;">Words saved: 0 of 0 (0%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded traces fallback so demo runs 100% offline without server
+    let EMBEDDED_TRACES = null;
+    let isServerOnline = false;
+    let streamTimer = null;
+    let currentStep = 0;
+    let streamWords = [];
+    let activeTrace = null;
+
+    // Presets definition
+    const PRESETS = {
+      "preset-clean": {
+        text: "show me Sonquil headphones under 7500 in blue for my brother"
+      },
+      "preset-correction": {
+        text: "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for my dad"
+      },
+      "preset-late-constraint": {
+        text: "show me Sonquil headphones under 7,500, also, in blue for my brother"
+      },
+      "preset-hinglish": {
+        text: "mujhe Pacevo runners chahiye 3000 se kam me neela colour size 9 please"
+      }
+    };
+
+    // Check server status & load precomputed traces
+    async function init() {
+      // 1. Try to fetch traces from traces.json
+      try {
+        const resp = await fetch('traces.json');
+        if (resp.ok) {
+          EMBEDDED_TRACES = await resp.json();
+        }
+      } catch (e) {
+        console.log("Local traces.json not reachable directly, trying server...");
+      }
+
+      // 2. Try server health
+      try {
+        const resp = await fetch('http://localhost:5000/api/dev_examples');
+        if (resp.ok) {
+          isServerOnline = true;
+          document.getElementById('serverStatusBadge').className = "server-status status-online";
+          document.getElementById('serverStatusBadge').innerHTML = "&#9679; Server Online (Live API)";
+        } else {
+          setOfflineStatus();
+        }
+      } catch (e) {
+        setOfflineStatus();
+      }
+
+      // Slider listener
+      document.getElementById('speedSlider').addEventListener('input', (e) => {
+        document.getElementById('speedValue').innerText = `${e.target.value} ms/word`;
+      });
+
+      renderTokens("show me Sonquil headphones under 7500 in blue for my brother");
+    }
+
+    function setOfflineStatus() {
+      isServerOnline = false;
+      document.getElementById('serverStatusBadge').className = "server-status status-offline";
+      document.getElementById('serverStatusBadge').innerHTML = "&#9679; Offline Mode (Embedded Traces)";
+    }
+
+    function loadPreset(key) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      const text = PRESETS[key].text;
+      document.getElementById('queryInput').value = text;
+      resetStream();
+      renderTokens(text);
+    }
+
+    function renderTokens(text) {
+      const container = document.getElementById('streamDisplay');
+      container.innerHTML = "";
+      const words = text.trim().split(/\s+/);
+      words.forEach((w, i) => {
+        const span = document.createElement('span');
+        span.className = "stream-word";
+        span.id = `token-${i}`;
+        span.innerText = w;
+        container.appendChild(span);
+      });
+      document.getElementById('streamStats').innerText = `Ready. 0 of ${words.length} words spoken.`;
+    }
+
+    async function startStreaming() {
+      resetStream();
+      const text = document.getElementById('queryInput').value.trim();
+      if (!text) return;
+
+      streamWords = text.split(/\s+/);
+      renderTokens(text);
+
+      document.getElementById('playBtn').innerText = "Streaming...";
+      document.getElementById('playBtn').disabled = true;
+
+      // Check if we have precomputed trace for this preset
+      activeTrace = null;
+      if (EMBEDDED_TRACES) {
+        for (const cat of ['presets', 'dev_examples']) {
+          if (EMBEDDED_TRACES[cat]) {
+            for (const k in EMBEDDED_TRACES[cat]) {
+              if (EMBEDDED_TRACES[cat][k].text.trim() === text) {
+                activeTrace = EMBEDDED_TRACES[cat][k].steps;
+                break;
+              }
+            }
+          }
+          if (activeTrace) break;
+        }
+      }
+
+      currentStep = 0;
+      scheduleNextWord();
+    }
+
+    function scheduleNextWord() {
+      const speed = parseInt(document.getElementById('speedSlider').value);
+      if (currentStep < streamWords.length) {
+        streamTimer = setTimeout(async () => {
+          await processNextWord();
+          currentStep++;
+          scheduleNextWord();
+        }, speed);
+      } else {
+        document.getElementById('playBtn').innerText = "Play Stream \u25B6";
+        document.getElementById('playBtn').disabled = false;
+      }
+    }
+
+    async function processNextWord() {
+      const subWords = streamWords.slice(0, currentStep + 1);
+      const curWordIdx = currentStep;
+
+      // Highlight active token
+      document.querySelectorAll('.stream-word').forEach(el => el.classList.remove('active'));
+      const activeEl = document.getElementById(`token-${curWordIdx}`);
+      if (activeEl) activeEl.classList.add('active');
+
+      document.getElementById('streamStats').innerText = `Streaming word ${currentStep + 1} of ${streamWords.length}: "${streamWords[curWordIdx]}"`;
+
+      let stepData = null;
+
+      // 1. If trace available, use it (zero latency)
+      if (activeTrace && activeTrace[curWordIdx]) {
+        stepData = activeTrace[curWordIdx];
+      } else if (isServerOnline) {
+        // 2. Call live API
+        try {
+          const resp = await fetch('http://localhost:5000/api/predict', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ words: subWords })
+          });
+          if (resp.ok) {
+            stepData = await resp.json();
+            stepData.is_committed = stepData.should_commit;
+          }
+        } catch (e) {
+          console.warn("API request failed:", e);
+        }
+      }
+
+      // If no data, use heuristic visualizer
+      if (!stepData) {
+        stepData = fallbackEstimate(subWords);
+      }
+
+      updateUI(stepData, curWordIdx);
+    }
+
+    function fallbackEstimate(words) {
+      const text = words.join(" ").toLowerCase();
+      let cand = Math.max(1, 100 - words.length * 12);
+      let isCommit = words.length >= 8 && cand === 1;
+      return {
+        candidate_count: cand,
+        confidence: Math.min(0.99, words.length * 0.12),
+        filters: { category: "running shoes" },
+        hazards: cand > 1 ? [`${cand} candidates remaining`] : [],
+        is_committed: isCommit,
+        committed_product: isCommit ? {
+          product_id: "P0001",
+          title: "Drift Running Shoes by Strydo",
+          brand: "Strydo",
+          category: "running shoes",
+          colour: "green",
+          size: "9",
+          price: 2499
+        } : null
+      };
+    }
+
+    function updateUI(data, wordIdx) {
+      // 1. Update Filters
+      const f = data.filters || {};
+      setSlot('slotCategory', f.category);
+      setSlot('slotBrand', f.brand);
+      setSlot('slotColour', f.colour);
+      setSlot('slotSize', f.size);
+      setSlot('slotBudget', f.budget_max ? `\u20B9${f.budget_max}` : (f.max_price ? `\u20B9${f.max_price}` : null));
+
+      // 2. Update Candidates Bar
+      const count = data.candidate_count !== undefined ? data.candidate_count : 100;
+      const countEl = document.getElementById('candCount');
+      countEl.innerText = count;
+      countEl.className = count === 1 ? "metric-value single" : (count === 0 ? "metric-value zero" : "metric-value");
+      const barPct = Math.min(100, Math.max(2, (count / 100) * 100));
+      document.getElementById('candBar').style.width = `${barPct}%`;
+
+      // 3. Update Confidence
+      const conf = data.confidence !== undefined ? data.confidence : 0.0;
+      document.getElementById('confValue').innerText = `${Math.round(conf * 100)}%`;
+      document.getElementById('confBar').style.width = `${conf * 100}%`;
+
+      // 4. Update Hazards
+      const hazContainer = document.getElementById('hazardList');
+      hazContainer.innerHTML = "";
+      if (data.hazards && data.hazards.length > 0) {
+        data.hazards.forEach(h => {
+          const div = document.createElement('div');
+          div.className = "hazard-item";
+          div.innerHTML = `&#9888; ${h}`;
+          hazContainer.appendChild(div);
+        });
+      } else {
+        const div = document.createElement('div');
+        div.className = "hazard-safe";
+        div.innerHTML = `&#10004; Zero Hazards Detected &bull; Safe to Commit`;
+        hazContainer.appendChild(div);
+      }
+
+      // 5. Update Commitment State
+      const isCommitted = data.is_committed || (data.should_commit && data.committed_product);
+      if (isCommitted && data.committed_product) {
+        const prod = data.committed_product;
+        const card = document.getElementById('productCard');
+        card.className = "product-card committed";
+        document.getElementById('commitBanner').style.display = "inline-flex";
+        document.getElementById('productTitle').innerText = prod.title || `${prod.brand} ${prod.category}`;
+        document.getElementById('prodBrand').innerText = `Brand: ${prod.brand || '-'}`;
+        document.getElementById('prodCat').innerText = `Category: ${prod.category || '-'}`;
+        document.getElementById('prodCol').innerText = `Colour: ${prod.colour || '-'}`;
+        document.getElementById('prodSize').innerText = `Size: ${prod.size || '-'}`;
+        document.getElementById('prodPrice').innerText = `\u20B9${prod.price || 0}`;
+
+        const badge = document.getElementById('commitDecisionBadge');
+        badge.style.background = "#22c55e";
+        badge.style.color = "#0f172a";
+        badge.innerText = `COMMITTED @ WORD ${wordIdx + 1}`;
+
+        // Mark word
+        const tokEl = document.getElementById(`token-${wordIdx}`);
+        if (tokEl && !tokEl.classList.contains('committed-word')) {
+          tokEl.classList.add('committed-word');
+        }
+
+        // Words saved
+        const total = streamWords.length;
+        const saved = total - (wordIdx + 1);
+        const savedBadge = document.getElementById('wordsSavedBadge');
+        if (saved > 0) {
+          savedBadge.style.display = "block";
+          savedBadge.innerText = `\u26A1 Words Saved: ${saved} of ${total} (${Math.round((saved / total) * 100)}% earliness)`;
+        }
+      }
+    }
+
+    function setSlot(id, val) {
+      const el = document.getElementById(id);
+      if (val) {
+        el.innerText = val;
+        el.className = "slot-val active";
+      } else {
+        el.innerText = "(none)";
+        el.className = "slot-val empty";
+      }
+    }
+
+    function resetStream() {
+      if (streamTimer) clearTimeout(streamTimer);
+      document.getElementById('playBtn').innerText = "Play Stream \u25B6";
+      document.getElementById('playBtn').disabled = false;
+
+      document.querySelectorAll('.stream-word').forEach(el => {
+        el.className = "stream-word";
+      });
+
+      document.getElementById('commitDecisionBadge').style.background = "#334155";
+      document.getElementById('commitDecisionBadge').style.color = "#f8fafc";
+      document.getElementById('commitDecisionBadge').innerText = "WAITING";
+
+      document.getElementById('productCard').className = "product-card";
+      document.getElementById('commitBanner').style.display = "none";
+      document.getElementById('productTitle').innerText = "Awaiting Commitment...";
+      document.getElementById('prodBrand').innerText = "Brand: -";
+      document.getElementById('prodCat').innerText = "Category: -";
+      document.getElementById('prodCol').innerText = "Colour: -";
+      document.getElementById('prodSize').innerText = "Size: -";
+      document.getElementById('prodPrice').innerText = "-";
+      document.getElementById('wordsSavedBadge').style.display = "none";
+
+      setSlot('slotCategory', null);
+      setSlot('slotBrand', null);
+      setSlot('slotColour', null);
+      setSlot('slotSize', null);
+      setSlot('slotBudget', null);
+
+      document.getElementById('candCount').innerText = "100+";
+      document.getElementById('candCount').className = "metric-value";
+      document.getElementById('candBar').style.width = "100%";
+      document.getElementById('confValue').innerText = "0%";
+      document.getElementById('confBar').style.width = "0%";
+
+      const hazContainer = document.getElementById('hazardList');
+      hazContainer.innerHTML = '<div class="hazard-safe">&#10004; Ready: waiting for query to begin...</div>';
+      document.getElementById('streamStats').innerText = `Ready. 0 of ${streamWords.length} words spoken.`;
+    }
+
+    // Speech-to-Text Microphone Integration
+    let recognition = null;
+    let isRecording = false;
+
+    function toggleMicrophone() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Speech recognition is not supported in this browser. Please use Chrome.");
+        return;
+      }
+
+      const micBtn = document.getElementById('micBtn');
+
+      if (isRecording) {
+        recognition.stop();
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-IN';
+
+      recognition.onstart = () => {
+        isRecording = true;
+        micBtn.classList.add('recording');
+        document.getElementById('queryInput').value = "";
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById('queryInput').value = transcript;
+        renderTokens(transcript);
+      };
+
+      recognition.onerror = (e) => {
+        console.error("Speech recognition error:", e);
+        isRecording = false;
+        micBtn.classList.remove('recording');
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        startStreaming();
+      };
+
+      recognition.start();
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

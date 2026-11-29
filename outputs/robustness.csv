@@ -1,0 +1,8 @@
+category,requests,accuracy,wrong_commits,early_words,early_share,score
+clean,500,51.0%,0,0.49,3.5%,22.5
+mid_request_corrections,500,66.0%,0,0.75,4.2%,28.8
+late_constraints,500,68.8%,0,0.75,4.9%,30.5
+number_formats,500,70.8%,0,0.79,5.5%,31.6
+misspellings,500,65.2%,0,0.85,6.1%,29.8
+code_mixed,500,64.4%,0,0.37,2.8%,27.5
+ALL_CATEGORIES,3000,64.4%,0,0.67,4.5%,28.4

@@ -66,6 +66,8 @@ CATEGORY_SYNONYMS = {
     # running shoes
     "running shoes": "running shoes",
     "running shoe": "running shoes",
+    "runing shoes": "running shoes",
+    "runing shoe": "running shoes",
     "running sneakers": "running shoes",
     "jogging shoes": "running shoes",
     "jogging shoe": "running shoes",
@@ -81,6 +83,9 @@ CATEGORY_SYNONYMS = {
     "sneakers": "sneakers",
     "sneaker": "sneakers",
     "kicks": "sneakers",
+    "snakers": "sneakers",
+    "sneeker": "sneakers",
+    "sneekers": "sneakers",
 
     # sandals
     "slides": "sandals",
@@ -89,6 +94,7 @@ CATEGORY_SYNONYMS = {
     "floater": "sandals",
     "sandals": "sandals",
     "sandal": "sandals",
+    "sandls": "sandals",
     "slippers": "sandals",
     "slipper": "sandals",
     "chappal": "sandals",
@@ -109,6 +115,7 @@ CATEGORY_SYNONYMS = {
     "t shirt": "t-shirts",
     "tshirts": "t-shirts",
     "tshirt": "t-shirts",
+    "tshrt": "t-shirts",
     "tees": "t-shirts",
     "tee": "t-shirts",
 
@@ -153,6 +160,8 @@ CATEGORY_SYNONYMS = {
     # headphones
     "headphones": "headphones",
     "headphone": "headphones",
+    "hedphones": "headphones",
+    "headfones": "headphones",
     "headset": "headphones",
     "headsets": "headphones",
     "earphones": "headphones",
@@ -208,12 +217,16 @@ COLOUR_MAP = {
     "navy blue": "navy",
     "olive green": "olive",
 
-    # Standard English
+    # Standard English & Typos
     "navy": "navy",
+    "naavy": "navy",
     "olive": "olive",
     "black": "black",
+    "blck": "black",
     "white": "white",
+    "whie": "white",
     "blue": "blue",
+    "bleu": "blue",
     "grey": "grey",
     "gray": "grey",
     "maroon": "maroon",

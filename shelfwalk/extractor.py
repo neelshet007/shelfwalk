@@ -185,8 +185,8 @@ def extract_slots(words: List[str]) -> Dict[str, Any]:
             else:
                 complete["size"] = False
 
-    # (a) "size X", "size: X"
-    for m in re.finditer(r"\bsize\s*[:#]?\s*([a-z0-9]+)\b", text_lower):
+    # (a) "size X", "size: X" or "sice X"
+    for m in re.finditer(r"\b(?:size|sice)\s*[:#]?\s*([a-z0-9]+)\b", text_lower):
         val_str = m.group(1)
         val = None
         if val_str in ("6", "7", "8", "9", "10", "11", "28", "30", "32", "34", "36"):
