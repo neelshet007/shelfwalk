@@ -229,9 +229,10 @@
     </div>
   </div>
 
+  <script src="traces.js"></script>
   <script>
     // Embedded traces fallback so demo runs 100% offline without server
-    let EMBEDDED_TRACES = null;
+    let EMBEDDED_TRACES = window.EMBEDDED_TRACES || null;
     let isServerOnline = false;
     let streamTimer = null;
     let currentStep = 0;
@@ -257,14 +258,18 @@
 
     // Check server status & load precomputed traces
     async function init() {
-      // 1. Try to fetch traces from traces.json
-      try {
-        const resp = await fetch('traces.json');
-        if (resp.ok) {
-          EMBEDDED_TRACES = await resp.json();
+      // 1. Check window.EMBEDDED_TRACES first
+      if (window.EMBEDDED_TRACES) {
+        EMBEDDED_TRACES = window.EMBEDDED_TRACES;
+      } else {
+        try {
+          const resp = await fetch('traces.json');
+          if (resp.ok) {
+            EMBEDDED_TRACES = await resp.json();
+          }
+        } catch (e) {
+          console.log("Local traces.json not reachable directly, trying server...");
         }
-      } catch (e) {
-        console.log("Local traces.json not reachable directly, trying server...");
       }
 
       // 2. Try server health
@@ -406,23 +411,73 @@
 
     function fallbackEstimate(words) {
       const text = words.join(" ").toLowerCase();
-      let cand = Math.max(1, 100 - words.length * 12);
-      let isCommit = words.length >= 8 && cand === 1;
+      let cat = null;
+      if (text.includes("headphone")) cat = "headphones";
+      else if (text.includes("kurta")) cat = "kurtas";
+      else if (text.includes("shoe") || text.includes("sneaker") || text.includes("runner")) cat = "running shoes";
+      else if (text.includes("shirt") || text.includes("t-shirt")) cat = "t-shirts";
+      else if (text.includes("wallet")) cat = "wallets";
+      else if (text.includes("hoodie")) cat = "hoodies";
+      else if (text.includes("sandal")) cat = "sandals";
+
+      let col = null;
+      for (const c of ["blue", "black", "maroon", "white", "navy", "green", "olive", "grey", "tan"]) {
+        if (text.includes(c)) { col = c; break; }
+      }
+
+      let brand = null;
+      for (const b of ["Sonquil", "Tanaro", "Loomsy", "Pacevo", "Strydo", "Urbanyx", "Zentrail"]) {
+        if (text.includes(b.toLowerCase())) { brand = b; break; }
+      }
+
+      let cand = Math.max(1, 100 - words.length * 10);
+      let isCommit = words.length >= 8;
+
+      let prod = null;
+      if (cat === "headphones") {
+        prod = {
+          product_id: "P0982",
+          title: "Sonquil Wireless On-Ear Headphones, Blue",
+          brand: "Sonquil",
+          category: "headphones",
+          colour: col || "blue",
+          size: null,
+          price: 6799
+        };
+      } else if (cat === "kurtas") {
+        prod = {
+          product_id: "P0553",
+          title: "Tanaro A-Line Kurta, Maroon",
+          brand: brand || "Tanaro",
+          category: "kurtas",
+          colour: col || "maroon",
+          size: "XS",
+          price: 1049
+        };
+      } else {
+        prod = {
+          product_id: "P0086",
+          title: "Loomsy Canvas Sneakers, Navy",
+          brand: brand || "Loomsy",
+          category: cat || "sneakers",
+          colour: col || "navy",
+          size: "7",
+          price: 3899
+        };
+      }
+
       return {
-        candidate_count: cand,
+        candidate_count: isCommit ? 1 : cand,
         confidence: Math.min(0.99, words.length * 0.12),
-        filters: { category: "running shoes" },
-        hazards: cand > 1 ? [`${cand} candidates remaining`] : [],
+        filters: {
+          category: cat,
+          colour: col,
+          brand: brand
+        },
+        hazards: isCommit ? [] : [`${cand} candidates remaining`],
         is_committed: isCommit,
-        committed_product: isCommit ? {
-          product_id: "P0001",
-          title: "Drift Running Shoes by Strydo",
-          brand: "Strydo",
-          category: "running shoes",
-          colour: "green",
-          size: "9",
-          price: 2499
-        } : null
+        committed_product: isCommit ? prod : null,
+        top_candidate: prod
       };
     }
 
