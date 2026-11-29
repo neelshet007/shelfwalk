@@ -109,6 +109,11 @@ def predict_step():
         pid = summary["candidates"][0]["product_id"]
         committed_product = PRODUCTS.get(pid)
 
+    top_candidate = None
+    if summary.get("candidates"):
+        pid = summary["candidates"][0]["product_id"]
+        top_candidate = PRODUCTS.get(pid)
+
     return jsonify({
         "words": words,
         "filters": {k: v for k, v in slots.items() if v is not None},
@@ -117,7 +122,8 @@ def predict_step():
         "hazards": hazards,
         "should_commit": bool(is_safe),
         "committed_id": committed_product["product_id"] if committed_product else None,
-        "committed_product": committed_product
+        "committed_product": committed_product,
+        "top_candidate": top_candidate
     })
 
 

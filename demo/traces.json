@@ -3,28 +3,28 @@
     "preset-clean": {
       "id": "preset-clean",
       "title": "Clean Narrowing (Fast Early Commit)",
-      "text": "show me Sonquil headphones under 7500 in blue for my brother",
+      "text": "I want navy blue sneakers size 7 Loomsy under 4500 please",
       "tag": "clean",
       "description": "Progressively narrows until only 1 product remains, commits early at conversational closure.",
       "words": [
-        "show",
-        "me",
-        "Sonquil",
-        "headphones",
-        "under",
-        "7500",
-        "in",
+        "I",
+        "want",
+        "navy",
         "blue",
-        "for",
-        "my",
-        "brother"
+        "sneakers",
+        "size",
+        "7",
+        "Loomsy",
+        "under",
+        "4500",
+        "please"
       ],
       "total_words": 11,
       "steps": [
         {
           "t": 1,
-          "word": "show",
-          "text_so_far": "show",
+          "word": "I",
+          "text_so_far": "I",
           "filters": {},
           "candidate_count": 100,
           "confidence": 0.0088,
@@ -34,12 +34,22 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
           "t": 2,
-          "word": "me",
-          "text_so_far": "show me",
+          "word": "want",
+          "text_so_far": "I want",
           "filters": {},
           "candidate_count": 100,
           "confidence": 0.0091,
@@ -49,129 +59,260 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
           "t": 3,
-          "word": "Sonquil",
-          "text_so_far": "show me Sonquil",
+          "word": "navy",
+          "text_so_far": "I want navy",
           "filters": {
-            "brand": "Sonquil"
+            "colour": "navy"
           },
-          "candidate_count": 12,
-          "confidence": 0.1038,
+          "candidate_count": 100,
+          "confidence": 0.003,
           "hazards": [
-            "multiple_candidates: 12 products match active filters"
+            "multiple_candidates: 100 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
           "t": 4,
-          "word": "headphones",
-          "text_so_far": "show me Sonquil headphones",
+          "word": "blue",
+          "text_so_far": "I want navy blue",
           "filters": {
-            "category": "headphones",
-            "brand": "Sonquil"
+            "colour": "navy"
           },
-          "candidate_count": 12,
-          "confidence": 0.1633,
+          "candidate_count": 100,
+          "confidence": 0.003,
           "hazards": [
-            "multiple_candidates: 12 products match active filters"
+            "multiple_candidates: 100 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
           "t": 5,
-          "word": "under",
-          "text_so_far": "show me Sonquil headphones under",
+          "word": "sneakers",
+          "text_so_far": "I want navy blue sneakers",
           "filters": {
-            "category": "headphones",
-            "brand": "Sonquil"
+            "category": "sneakers",
+            "colour": "navy"
           },
-          "candidate_count": 12,
-          "confidence": 0.1497,
+          "candidate_count": 23,
+          "confidence": 0.1061,
           "hazards": [
-            "dangling_operator: 'under'",
-            "multiple_candidates: 12 products match active filters"
+            "multiple_candidates: 23 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0135",
+            "title": "Pacevo Canvas 5 Sneakers, Navy",
+            "brand": "Pacevo",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "6",
+            "price": 2499,
+            "description": "Canvas sneakers by Pacevo in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
           "t": 6,
-          "word": "7500",
-          "text_so_far": "show me Sonquil headphones under 7500",
+          "word": "size",
+          "text_so_far": "I want navy blue sneakers size",
           "filters": {
-            "category": "headphones",
-            "brand": "Sonquil",
-            "budget_max": 7500
+            "category": "sneakers",
+            "colour": "navy"
           },
-          "candidate_count": 9,
-          "confidence": 0.1038,
+          "candidate_count": 23,
+          "confidence": 0.0931,
           "hazards": [
-            "multiple_candidates: 9 products match active filters"
+            "dangling_operator: 'size'",
+            "multiple_candidates: 23 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0135",
+            "title": "Pacevo Canvas 5 Sneakers, Navy",
+            "brand": "Pacevo",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "6",
+            "price": 2499,
+            "description": "Canvas sneakers by Pacevo in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
           "t": 7,
-          "word": "in",
-          "text_so_far": "show me Sonquil headphones under 7500 in",
+          "word": "7",
+          "text_so_far": "I want navy blue sneakers size 7",
           "filters": {
-            "category": "headphones",
-            "brand": "Sonquil",
-            "budget_max": 7500
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7"
           },
-          "candidate_count": 9,
-          "confidence": 0.1038,
+          "candidate_count": 4,
+          "confidence": 0.4175,
           "hazards": [
-            "multiple_candidates: 9 products match active filters"
+            "multiple_candidates: 4 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0136",
+            "title": "Pacevo Canvas 5 Sneakers, Navy",
+            "brand": "Pacevo",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 2499,
+            "description": "Canvas sneakers by Pacevo in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
           "t": 8,
-          "word": "blue",
-          "text_so_far": "show me Sonquil headphones under 7500 in blue",
+          "word": "Loomsy",
+          "text_so_far": "I want navy blue sneakers size 7 Loomsy",
           "filters": {
-            "category": "headphones",
-            "colour": "blue",
-            "brand": "Sonquil",
-            "budget_max": 7500
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "brand": "Loomsy"
+          },
+          "candidate_count": 2,
+          "confidence": 0.5999,
+          "hazards": [
+            "multiple_candidates: 2 products match active filters"
+          ],
+          "is_committed": false,
+          "just_committed": false,
+          "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
+          "committed_at_word": null
+        },
+        {
+          "t": 9,
+          "word": "under",
+          "text_so_far": "I want navy blue sneakers size 7 Loomsy under",
+          "filters": {
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "brand": "Loomsy"
+          },
+          "candidate_count": 2,
+          "confidence": 0.5999,
+          "hazards": [
+            "dangling_operator: 'under'",
+            "multiple_candidates: 2 products match active filters"
+          ],
+          "is_committed": false,
+          "just_committed": false,
+          "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
+          "committed_at_word": null
+        },
+        {
+          "t": 10,
+          "word": "4500",
+          "text_so_far": "I want navy blue sneakers size 7 Loomsy under 4500",
+          "filters": {
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "brand": "Loomsy",
+            "budget_max": 4500
           },
           "candidate_count": 1,
-          "confidence": 0.6612,
+          "confidence": 0.8917,
           "hazards": [
             "pre_closure_correction_plausible: utterance has not entered conversational closure"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
-          "t": 9,
-          "word": "for",
-          "text_so_far": "show me Sonquil headphones under 7500 in blue for",
+          "t": 11,
+          "word": "please",
+          "text_so_far": "I want navy blue sneakers size 7 Loomsy under 4500 please",
           "filters": {
-            "category": "headphones",
-            "colour": "blue",
-            "brand": "Sonquil",
-            "budget_max": 7500
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "brand": "Loomsy",
+            "budget_max": 4500
           },
           "candidate_count": 1,
           "confidence": 1.0,
@@ -179,121 +320,54 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
-            "product_id": "P0982",
-            "title": "Sonquil Wireless On-Ear Headphones, Blue",
-            "brand": "Sonquil",
-            "category": "headphones",
-            "colour": "blue",
-            "size": NaN,
-            "price": 6799,
-            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
           },
-          "committed_at_word": 9
-        },
-        {
-          "t": 10,
-          "word": "my",
-          "text_so_far": "show me Sonquil headphones under 7500 in blue for my",
-          "filters": {
-            "category": "headphones",
-            "colour": "blue",
-            "brand": "Sonquil",
-            "budget_max": 7500
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
           },
-          "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [],
-          "is_committed": true,
-          "just_committed": false,
-          "committed_product": {
-            "product_id": "P0982",
-            "title": "Sonquil Wireless On-Ear Headphones, Blue",
-            "brand": "Sonquil",
-            "category": "headphones",
-            "colour": "blue",
-            "size": NaN,
-            "price": 6799,
-            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
-          },
-          "committed_at_word": 9
-        },
-        {
-          "t": 11,
-          "word": "brother",
-          "text_so_far": "show me Sonquil headphones under 7500 in blue for my brother",
-          "filters": {
-            "category": "headphones",
-            "colour": "blue",
-            "brand": "Sonquil",
-            "budget_max": 7500
-          },
-          "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [],
-          "is_committed": true,
-          "just_committed": false,
-          "committed_product": {
-            "product_id": "P0982",
-            "title": "Sonquil Wireless On-Ear Headphones, Blue",
-            "brand": "Sonquil",
-            "category": "headphones",
-            "colour": "blue",
-            "size": NaN,
-            "price": 6799,
-            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
-          },
-          "committed_at_word": 9
+          "committed_at_word": 11
         }
       ]
     },
     "preset-correction": {
       "id": "preset-correction",
       "title": "Mid-Stream Correction (Safety Recovery)",
-      "text": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for my dad",
+      "text": "Looking for black kurtas XS wait actually maroon Tanaro under 1500",
       "tag": "correction",
-      "description": "Refuses premature commitment when 'sorry, I meant' arrives, rewrites size to 9, and safely commits.",
+      "description": "Refuses premature commitment when 'wait actually' arrives, rewrites colour to maroon, and safely commits to Tanaro XS.",
       "words": [
-        "hi,",
-        "I",
-        "want",
-        "jogging",
-        "shoes",
-        "in",
-        "black",
-        "size",
-        "10",
-        "only",
-        "Pacevo.",
-        "sorry,",
-        "I",
-        "meant",
-        "size",
-        "9",
+        "Looking",
         "for",
-        "my",
-        "dad"
+        "black",
+        "kurtas",
+        "XS",
+        "wait",
+        "actually",
+        "maroon",
+        "Tanaro",
+        "under",
+        "1500"
       ],
-      "total_words": 19,
+      "total_words": 11,
       "steps": [
         {
           "t": 1,
-          "word": "hi,",
-          "text_so_far": "hi,",
-          "filters": {},
-          "candidate_count": 100,
-          "confidence": 0.0088,
-          "hazards": [
-            "multiple_candidates: 100 products match active filters"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 2,
-          "word": "I",
-          "text_so_far": "hi, I",
+          "word": "Looking",
+          "text_so_far": "Looking",
           "filters": {},
           "candidate_count": 100,
           "confidence": 0.0091,
@@ -303,353 +377,273 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
+          "committed_at_word": null
+        },
+        {
+          "t": 2,
+          "word": "for",
+          "text_so_far": "Looking for",
+          "filters": {},
+          "candidate_count": 100,
+          "confidence": 0.0061,
+          "hazards": [
+            "multiple_candidates: 100 products match active filters"
+          ],
+          "is_committed": false,
+          "just_committed": false,
+          "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0303",
+            "title": "Loomsy V-Neck T-Shirt, Red",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in red. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
           "t": 3,
-          "word": "want",
-          "text_so_far": "hi, I want",
-          "filters": {},
+          "word": "black",
+          "text_so_far": "Looking for black",
+          "filters": {
+            "colour": "black"
+          },
           "candidate_count": 100,
-          "confidence": 0.0156,
+          "confidence": 0.0262,
           "hazards": [
             "multiple_candidates: 100 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0944",
+            "title": "Loomsy Trucker Cap, Black",
+            "brand": "Loomsy",
+            "category": "caps",
+            "colour": "black",
+            "size": NaN,
+            "price": 499,
+            "description": "Trucker cap by Loomsy in black. Curved peak for sun."
+          },
           "committed_at_word": null
         },
         {
           "t": 4,
-          "word": "jogging",
-          "text_so_far": "hi, I want jogging",
-          "filters": {},
-          "candidate_count": 100,
-          "confidence": 0.0156,
+          "word": "kurtas",
+          "text_so_far": "Looking for black kurtas",
+          "filters": {
+            "category": "kurtas",
+            "colour": "black"
+          },
+          "candidate_count": 0,
+          "confidence": 0.2246,
           "hazards": [
-            "multiple_candidates: 100 products match active filters"
+            "zero_candidates: no product matches active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
           "t": 5,
-          "word": "shoes",
-          "text_so_far": "hi, I want jogging shoes",
+          "word": "XS",
+          "text_so_far": "Looking for black kurtas XS",
           "filters": {
-            "category": "running shoes"
+            "category": "kurtas",
+            "colour": "black",
+            "size": "XS"
           },
-          "candidate_count": 79,
-          "confidence": 0.0407,
+          "candidate_count": 0,
+          "confidence": 0.3436,
           "hazards": [
-            "multiple_candidates: 79 products match active filters"
+            "zero_candidates: no product matches active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
           "t": 6,
-          "word": "in",
-          "text_so_far": "hi, I want jogging shoes in",
+          "word": "wait",
+          "text_so_far": "Looking for black kurtas XS wait",
           "filters": {
-            "category": "running shoes"
+            "category": "kurtas",
+            "colour": "black",
+            "size": "XS"
           },
-          "candidate_count": 79,
-          "confidence": 0.0407,
+          "candidate_count": 0,
+          "confidence": 0.0948,
           "hazards": [
-            "multiple_candidates: 79 products match active filters"
+            "correction_in_progress: awaiting replacement after 'None'",
+            "zero_candidates: no product matches active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
           "t": 7,
-          "word": "black",
-          "text_so_far": "hi, I want jogging shoes in black",
+          "word": "actually",
+          "text_so_far": "Looking for black kurtas XS wait actually",
           "filters": {
-            "category": "running shoes",
-            "colour": "black"
+            "category": "kurtas",
+            "colour": "black",
+            "size": "XS"
           },
-          "candidate_count": 7,
-          "confidence": 0.1633,
+          "candidate_count": 0,
+          "confidence": 0.1223,
           "hazards": [
-            "multiple_candidates: 7 products match active filters"
+            "correction_in_progress: awaiting replacement after 'None'",
+            "zero_candidates: no product matches active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
           "t": 8,
-          "word": "size",
-          "text_so_far": "hi, I want jogging shoes in black size",
+          "word": "maroon",
+          "text_so_far": "Looking for black kurtas XS wait actually maroon",
           "filters": {
-            "category": "running shoes",
-            "colour": "black"
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS"
           },
-          "candidate_count": 7,
-          "confidence": 0.1223,
+          "candidate_count": 2,
+          "confidence": 0.3326,
           "hazards": [
-            "dangling_operator: 'size'",
-            "multiple_candidates: 7 products match active filters"
+            "marker_in_flight: 'wait' in recent context",
+            "multiple_candidates: 2 products match active filters"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0595",
+            "title": "Kesar Loom Cotton Straight Kurta, Maroon",
+            "brand": "Kesar Loom",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 2599,
+            "description": "Cotton Straight kurta by Kesar Loom in maroon. Breathable cotton for everyday wear."
+          },
           "committed_at_word": null
         },
         {
           "t": 9,
-          "word": "10",
-          "text_so_far": "hi, I want jogging shoes in black size 10",
+          "word": "Tanaro",
+          "text_so_far": "Looking for black kurtas XS wait actually maroon Tanaro",
           "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10"
-          },
-          "candidate_count": 1,
-          "confidence": 0.9272,
-          "hazards": [
-            "pre_closure_correction_plausible: utterance has not entered conversational closure"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 10,
-          "word": "only",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10"
-          },
-          "candidate_count": 1,
-          "confidence": 0.9272,
-          "hazards": [
-            "pre_closure_correction_plausible: utterance has not entered conversational closure"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 11,
-          "word": "Pacevo.",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo.",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10",
-            "brand": "Pacevo"
-          },
-          "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [
-            "pre_closure_correction_plausible: utterance has not entered conversational closure"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 12,
-          "word": "sorry,",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry,",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10",
-            "brand": "Pacevo"
-          },
-          "candidate_count": 1,
-          "confidence": 0.6601,
-          "hazards": [
-            "correction_in_progress: awaiting replacement after 'None'",
-            "pre_closure_correction_plausible: utterance has not entered conversational closure"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 13,
-          "word": "I",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10",
-            "brand": "Pacevo"
-          },
-          "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [
-            "correction_in_progress: awaiting replacement after 'None'",
-            "pre_closure_correction_plausible: utterance has not entered conversational closure"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 14,
-          "word": "meant",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10",
-            "brand": "Pacevo"
-          },
-          "candidate_count": 1,
-          "confidence": 0.7676,
-          "hazards": [
-            "correction_in_progress: awaiting replacement after 'None'",
-            "pre_closure_correction_plausible: utterance has not entered conversational closure"
-          ],
-          "is_committed": false,
-          "just_committed": false,
-          "committed_product": null,
-          "committed_at_word": null
-        },
-        {
-          "t": 15,
-          "word": "size",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "10",
-            "brand": "Pacevo"
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "brand": "Tanaro"
           },
           "candidate_count": 1,
           "confidence": 0.9665,
           "hazards": [
-            "correction_in_progress: awaiting replacement after 'None'",
-            "dangling_operator: 'size'",
+            "marker_in_flight: 'actually' in recent context",
             "pre_closure_correction_plausible: utterance has not entered conversational closure"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": null
         },
         {
-          "t": 16,
-          "word": "9",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9",
+          "t": 10,
+          "word": "under",
+          "text_so_far": "Looking for black kurtas XS wait actually maroon Tanaro under",
           "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "brand": "Pacevo"
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "brand": "Tanaro"
           },
           "candidate_count": 1,
-          "confidence": 1.0,
+          "confidence": 0.9665,
           "hazards": [
-            "marker_in_flight: 'meant' in recent context",
+            "dangling_operator: 'under'",
             "pre_closure_correction_plausible: utterance has not entered conversational closure"
           ],
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": null
         },
         {
-          "t": 17,
-          "word": "for",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for",
+          "t": 11,
+          "word": "1500",
+          "text_so_far": "Looking for black kurtas XS wait actually maroon Tanaro under 1500",
           "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "brand": "Pacevo"
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "brand": "Tanaro",
+            "budget_max": 1500
           },
           "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [],
-          "is_committed": true,
-          "just_committed": true,
-          "committed_product": {
-            "product_id": "P0063",
-            "title": "Pacevo Drift Running Shoes, Black",
-            "brand": "Pacevo",
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "price": 3899,
-            "description": "Drift running shoes by Pacevo in black. Light, breathable upper for tempo days."
-          },
-          "committed_at_word": 17
-        },
-        {
-          "t": 18,
-          "word": "my",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for my",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "brand": "Pacevo"
-          },
-          "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [],
-          "is_committed": true,
+          "confidence": 0.9272,
+          "hazards": [
+            "pre_closure_correction_plausible: utterance has not entered conversational closure"
+          ],
+          "is_committed": false,
           "just_committed": false,
-          "committed_product": {
-            "product_id": "P0063",
-            "title": "Pacevo Drift Running Shoes, Black",
-            "brand": "Pacevo",
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "price": 3899,
-            "description": "Drift running shoes by Pacevo in black. Light, breathable upper for tempo days."
+          "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
           },
-          "committed_at_word": 17
-        },
-        {
-          "t": 19,
-          "word": "dad",
-          "text_so_far": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for my dad",
-          "filters": {
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "brand": "Pacevo"
-          },
-          "candidate_count": 1,
-          "confidence": 1.0,
-          "hazards": [],
-          "is_committed": true,
-          "just_committed": false,
-          "committed_product": {
-            "product_id": "P0063",
-            "title": "Pacevo Drift Running Shoes, Black",
-            "brand": "Pacevo",
-            "category": "running shoes",
-            "colour": "black",
-            "size": "9",
-            "price": 3899,
-            "description": "Drift running shoes by Pacevo in black. Light, breathable upper for tempo days."
-          },
-          "committed_at_word": 17
+          "committed_at_word": null
         }
       ]
     },
@@ -688,6 +682,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -703,6 +707,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -720,6 +734,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -738,6 +762,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -757,6 +791,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -776,6 +820,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -796,6 +850,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -815,6 +879,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -835,6 +909,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
           "committed_at_word": null
         },
         {
@@ -853,6 +937,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
+          "top_candidate": {
             "product_id": "P0982",
             "title": "Sonquil Wireless On-Ear Headphones, Blue",
             "brand": "Sonquil",
@@ -889,6 +983,16 @@
             "price": 6799,
             "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
           },
+          "top_candidate": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
           "committed_at_word": 10
         },
         {
@@ -907,6 +1011,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
+          "top_candidate": {
             "product_id": "P0982",
             "title": "Sonquil Wireless On-Ear Headphones, Blue",
             "brand": "Sonquil",
@@ -956,6 +1070,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -973,6 +1097,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -991,6 +1125,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0053",
+            "title": "Pacevo Drift Running Shoes, Blue",
+            "brand": "Pacevo",
+            "category": "running shoes",
+            "colour": "blue",
+            "size": "7",
+            "price": 3899,
+            "description": "Drift running shoes by Pacevo in blue. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -1009,6 +1153,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0053",
+            "title": "Pacevo Drift Running Shoes, Blue",
+            "brand": "Pacevo",
+            "category": "running shoes",
+            "colour": "blue",
+            "size": "7",
+            "price": 3899,
+            "description": "Drift running shoes by Pacevo in blue. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -1027,6 +1181,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0053",
+            "title": "Pacevo Drift Running Shoes, Blue",
+            "brand": "Pacevo",
+            "category": "running shoes",
+            "colour": "blue",
+            "size": "7",
+            "price": 3899,
+            "description": "Drift running shoes by Pacevo in blue. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -1045,6 +1209,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0053",
+            "title": "Pacevo Drift Running Shoes, Blue",
+            "brand": "Pacevo",
+            "category": "running shoes",
+            "colour": "blue",
+            "size": "7",
+            "price": 3899,
+            "description": "Drift running shoes by Pacevo in blue. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -1064,6 +1238,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -1083,6 +1258,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -1103,6 +1279,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -1123,6 +1300,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -1144,6 +1322,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -1165,6 +1344,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -1186,6 +1366,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         }
       ]
@@ -1232,6 +1413,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1247,6 +1438,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1262,6 +1463,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1279,6 +1490,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0303",
+            "title": "Loomsy V-Neck T-Shirt, Red",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in red. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -1297,6 +1518,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0954",
+            "title": "Loomsy Corduroy Cap, Navy",
+            "brand": "Loomsy",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 599,
+            "description": "Corduroy cap by Loomsy in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1315,6 +1546,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0954",
+            "title": "Loomsy Corduroy Cap, Navy",
+            "brand": "Loomsy",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 599,
+            "description": "Corduroy cap by Loomsy in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1333,6 +1574,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0954",
+            "title": "Loomsy Corduroy Cap, Navy",
+            "brand": "Loomsy",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 599,
+            "description": "Corduroy cap by Loomsy in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1352,6 +1603,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1372,6 +1633,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1392,6 +1663,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1412,6 +1693,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1432,6 +1723,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1453,6 +1754,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1474,6 +1785,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": null
         },
         {
@@ -1493,6 +1814,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
+          "top_candidate": {
             "product_id": "P0086",
             "title": "Loomsy Suede 4 Sneakers, Navy",
             "brand": "Loomsy",
@@ -1530,6 +1861,16 @@
             "price": 4449,
             "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
           },
+          "top_candidate": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
           "committed_at_word": 15
         },
         {
@@ -1549,6 +1890,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
+          "top_candidate": {
             "product_id": "P0086",
             "title": "Loomsy Suede 4 Sneakers, Navy",
             "brand": "Loomsy",
@@ -1579,6 +1930,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0086",
+            "title": "Loomsy Suede 4 Sneakers, Navy",
+            "brand": "Loomsy",
+            "category": "sneakers",
+            "colour": "navy",
+            "size": "7",
+            "price": 4449,
+            "description": "Suede sneakers by Loomsy in navy. Clean lines that go with jeans or chinos."
+          },
+          "top_candidate": {
             "product_id": "P0086",
             "title": "Loomsy Suede 4 Sneakers, Navy",
             "brand": "Loomsy",
@@ -1630,6 +1991,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1645,6 +2016,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1662,6 +2043,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1680,6 +2071,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1699,6 +2100,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1718,6 +2129,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1737,6 +2158,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1757,6 +2188,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1777,6 +2218,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1797,6 +2248,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1818,6 +2279,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1839,6 +2310,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1860,6 +2341,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -1879,6 +2370,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
+          "top_candidate": {
             "product_id": "P0171",
             "title": "Urbanyx Trek 2 Sandals, Olive",
             "brand": "Urbanyx",
@@ -1916,6 +2417,16 @@
             "price": 699,
             "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
           },
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": 14
         },
         {
@@ -1935,6 +2446,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
+          "top_candidate": {
             "product_id": "P0171",
             "title": "Urbanyx Trek 2 Sandals, Olive",
             "brand": "Urbanyx",
@@ -1984,6 +2505,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -1999,6 +2530,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2016,6 +2557,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0306",
+            "title": "Loomsy V-Neck T-Shirt, Maroon",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "maroon",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in maroon. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -2034,6 +2585,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0306",
+            "title": "Loomsy V-Neck T-Shirt, Maroon",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "maroon",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in maroon. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -2052,6 +2613,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0306",
+            "title": "Loomsy V-Neck T-Shirt, Maroon",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "maroon",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in maroon. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -2071,6 +2642,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0306",
+            "title": "Loomsy V-Neck T-Shirt, Maroon",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "maroon",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in maroon. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -2090,6 +2671,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0697",
+            "title": "Strydo Pullover Hoodie, Maroon",
+            "brand": "Strydo",
+            "category": "hoodies",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 949,
+            "description": "Pullover hoodie by Strydo in maroon. Heavyweight cotton blend."
+          },
           "committed_at_word": null
         },
         {
@@ -2110,6 +2701,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": null
         },
         {
@@ -2130,6 +2731,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": null
         },
         {
@@ -2151,6 +2762,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": null
         },
         {
@@ -2172,6 +2793,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": null
         },
         {
@@ -2191,6 +2822,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
+          "top_candidate": {
             "product_id": "P0553",
             "title": "Tanaro A-Line Kurta, Maroon",
             "brand": "Tanaro",
@@ -2228,6 +2869,16 @@
             "price": 1049,
             "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
           },
+          "top_candidate": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
           "committed_at_word": 12
         },
         {
@@ -2247,6 +2898,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0553",
+            "title": "Tanaro A-Line Kurta, Maroon",
+            "brand": "Tanaro",
+            "category": "kurtas",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1049,
+            "description": "A-Line kurta by Tanaro in maroon. Festive wear with fine embroidery."
+          },
+          "top_candidate": {
             "product_id": "P0553",
             "title": "Tanaro A-Line Kurta, Maroon",
             "brand": "Tanaro",
@@ -2297,6 +2958,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2312,6 +2983,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2329,6 +3010,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0962",
+            "title": "Urbanyx Running Cap, Black",
+            "brand": "Urbanyx",
+            "category": "caps",
+            "colour": "black",
+            "size": NaN,
+            "price": 399,
+            "description": "Running cap by Urbanyx in black. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2347,6 +3038,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0940",
+            "title": "Strydo Running Cap, Black",
+            "brand": "Strydo",
+            "category": "caps",
+            "colour": "black",
+            "size": NaN,
+            "price": 499,
+            "description": "Running cap by Strydo in black. Adjustable strap, one size fits most."
+          },
           "committed_at_word": null
         },
         {
@@ -2365,6 +3066,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0170",
+            "title": "Urbanyx Trek 2 Sandals, Black",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in black. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -2383,6 +3094,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0170",
+            "title": "Urbanyx Trek 2 Sandals, Black",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in black. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -2402,6 +3123,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0170",
+            "title": "Urbanyx Trek 2 Sandals, Black",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in black. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -2421,6 +3152,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0170",
+            "title": "Urbanyx Trek 2 Sandals, Black",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in black. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -2441,6 +3182,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
           "committed_at_word": null
         },
         {
@@ -2462,6 +3213,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
           "committed_at_word": null
         },
         {
@@ -2483,6 +3244,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
           "committed_at_word": null
         },
         {
@@ -2504,6 +3275,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
           "committed_at_word": null
         },
         {
@@ -2523,6 +3304,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
+          "top_candidate": {
             "product_id": "P0206",
             "title": "Strydo Strap Sandals, Black",
             "brand": "Strydo",
@@ -2560,6 +3351,16 @@
             "price": 699,
             "description": "Strap sandals by Strydo in black. Easy on, easy off."
           },
+          "top_candidate": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
           "committed_at_word": 13
         },
         {
@@ -2579,6 +3380,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0206",
+            "title": "Strydo Strap Sandals, Black",
+            "brand": "Strydo",
+            "category": "sandals",
+            "colour": "black",
+            "size": "9",
+            "price": 699,
+            "description": "Strap sandals by Strydo in black. Easy on, easy off."
+          },
+          "top_candidate": {
             "product_id": "P0206",
             "title": "Strydo Strap Sandals, Black",
             "brand": "Strydo",
@@ -2630,6 +3441,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2646,6 +3467,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2661,6 +3492,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0404",
+            "title": "Northweft Relaxed Jeans, Blue",
+            "brand": "Northweft",
+            "category": "jeans",
+            "colour": "blue",
+            "size": "30",
+            "price": 1699,
+            "description": "Relaxed jeans by Northweft in blue. Stretch denim that moves with you."
+          },
           "committed_at_word": null
         },
         {
@@ -2676,6 +3517,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0404",
+            "title": "Northweft Relaxed Jeans, Blue",
+            "brand": "Northweft",
+            "category": "jeans",
+            "colour": "blue",
+            "size": "30",
+            "price": 1699,
+            "description": "Relaxed jeans by Northweft in blue. Stretch denim that moves with you."
+          },
           "committed_at_word": null
         },
         {
@@ -2691,6 +3542,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0404",
+            "title": "Northweft Relaxed Jeans, Blue",
+            "brand": "Northweft",
+            "category": "jeans",
+            "colour": "blue",
+            "size": "30",
+            "price": 1699,
+            "description": "Relaxed jeans by Northweft in blue. Stretch denim that moves with you."
+          },
           "committed_at_word": null
         },
         {
@@ -2708,6 +3569,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0306",
+            "title": "Loomsy V-Neck T-Shirt, Maroon",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "maroon",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in maroon. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -2726,6 +3597,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0306",
+            "title": "Loomsy V-Neck T-Shirt, Maroon",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "maroon",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in maroon. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -2745,6 +3626,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2764,6 +3655,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2783,6 +3684,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2803,6 +3714,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2823,6 +3744,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2843,6 +3774,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2863,6 +3804,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2884,6 +3835,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         },
         {
@@ -2905,6 +3866,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0511",
+            "title": "Loomsy Shirt Dress, Maroon",
+            "brand": "Loomsy",
+            "category": "dresses",
+            "colour": "maroon",
+            "size": "XS",
+            "price": 1149,
+            "description": "Shirt dress by Loomsy in maroon. Light fabric for summer evenings."
+          },
           "committed_at_word": null
         }
       ]
@@ -2943,6 +3914,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2958,6 +3939,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -2975,6 +3966,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -2993,6 +3994,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -3012,6 +4023,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -3031,6 +4052,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -3051,6 +4082,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -3070,6 +4111,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0980",
+            "title": "Sonquil Bass Wireless Headphones, Grey",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "grey",
+            "size": NaN,
+            "price": 749,
+            "description": "Bass Wireless headphones by Sonquil in grey. Fast charging: 10 minutes for 5 hours."
+          },
           "committed_at_word": null
         },
         {
@@ -3090,6 +4141,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
           "committed_at_word": null
         },
         {
@@ -3108,6 +4169,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
+          "top_candidate": {
             "product_id": "P0982",
             "title": "Sonquil Wireless On-Ear Headphones, Blue",
             "brand": "Sonquil",
@@ -3144,6 +4215,16 @@
             "price": 6799,
             "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
           },
+          "top_candidate": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
           "committed_at_word": 10
         },
         {
@@ -3162,6 +4243,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0982",
+            "title": "Sonquil Wireless On-Ear Headphones, Blue",
+            "brand": "Sonquil",
+            "category": "headphones",
+            "colour": "blue",
+            "size": NaN,
+            "price": 6799,
+            "description": "Wireless On-Ear headphones by Sonquil in blue. Up to 40 hours of playback."
+          },
+          "top_candidate": {
             "product_id": "P0982",
             "title": "Sonquil Wireless On-Ear Headphones, Blue",
             "brand": "Sonquil",
@@ -3210,6 +4301,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0961",
+            "title": "Urbanyx Running Cap, Red",
+            "brand": "Urbanyx",
+            "category": "caps",
+            "colour": "red",
+            "size": NaN,
+            "price": 399,
+            "description": "Running cap by Urbanyx in red. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -3228,6 +4329,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -3246,6 +4357,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -3264,6 +4385,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -3283,6 +4414,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0677",
+            "title": "Urbanyx Fleece Hoodie, Olive",
+            "brand": "Urbanyx",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "XS",
+            "price": 1249,
+            "description": "Fleece hoodie by Urbanyx in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3303,6 +4444,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0678",
+            "title": "Urbanyx Fleece Hoodie, Olive",
+            "brand": "Urbanyx",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1249,
+            "description": "Fleece hoodie by Urbanyx in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3324,6 +4475,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0678",
+            "title": "Urbanyx Fleece Hoodie, Olive",
+            "brand": "Urbanyx",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1249,
+            "description": "Fleece hoodie by Urbanyx in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3345,6 +4506,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0678",
+            "title": "Urbanyx Fleece Hoodie, Olive",
+            "brand": "Urbanyx",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1249,
+            "description": "Fleece hoodie by Urbanyx in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3367,6 +4538,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -3389,6 +4561,7 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": null,
           "committed_at_word": null
         },
         {
@@ -3410,6 +4583,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0678",
+            "title": "Urbanyx Fleece Hoodie, Olive",
+            "brand": "Urbanyx",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1249,
+            "description": "Fleece hoodie by Urbanyx in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         }
       ]
@@ -3450,6 +4633,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -3465,6 +4658,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0303",
+            "title": "Loomsy V-Neck T-Shirt, Red",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in red. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -3480,6 +4683,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0303",
+            "title": "Loomsy V-Neck T-Shirt, Red",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in red. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -3497,6 +4710,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0303",
+            "title": "Loomsy V-Neck T-Shirt, Red",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in red. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -3514,6 +4737,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0303",
+            "title": "Loomsy V-Neck T-Shirt, Red",
+            "brand": "Loomsy",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "M",
+            "price": 449,
+            "description": "V-Neck t-shirt by Loomsy in red. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -3532,6 +4765,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0234",
+            "title": "Pacevo Graphic Print T-Shirt, Grey",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "grey",
+            "size": "XS",
+            "price": 1099,
+            "description": "Graphic Print t-shirt by Pacevo in grey. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -3550,6 +4793,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0234",
+            "title": "Pacevo Graphic Print T-Shirt, Grey",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "grey",
+            "size": "XS",
+            "price": 1099,
+            "description": "Graphic Print t-shirt by Pacevo in grey. Breathable jersey for hot days."
+          },
           "committed_at_word": null
         },
         {
@@ -3569,6 +4822,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
           "committed_at_word": null
         },
         {
@@ -3589,6 +4852,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
           "committed_at_word": null
         },
         {
@@ -3609,6 +4882,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
           "committed_at_word": null
         },
         {
@@ -3627,6 +4910,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
+          "top_candidate": {
             "product_id": "P0266",
             "title": "Pacevo Regular Fit T-Shirt, Red",
             "brand": "Pacevo",
@@ -3663,6 +4956,16 @@
             "price": 749,
             "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
           },
+          "top_candidate": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
           "committed_at_word": 11
         },
         {
@@ -3681,6 +4984,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
+          "top_candidate": {
             "product_id": "P0266",
             "title": "Pacevo Regular Fit T-Shirt, Red",
             "brand": "Pacevo",
@@ -3710,6 +5023,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0266",
+            "title": "Pacevo Regular Fit T-Shirt, Red",
+            "brand": "Pacevo",
+            "category": "t-shirts",
+            "colour": "red",
+            "size": "XS",
+            "price": 749,
+            "description": "Regular Fit t-shirt by Pacevo in red. Soft combed cotton, holds its shape after washing."
+          },
+          "top_candidate": {
             "product_id": "P0266",
             "title": "Pacevo Regular Fit T-Shirt, Red",
             "brand": "Pacevo",
@@ -3754,6 +5077,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -3769,6 +5102,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -3786,6 +5129,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -3803,6 +5156,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0171",
+            "title": "Urbanyx Trek 2 Sandals, Olive",
+            "brand": "Urbanyx",
+            "category": "sandals",
+            "colour": "olive",
+            "size": "6",
+            "price": 699,
+            "description": "Trek sandals by Urbanyx in olive. Water-friendly straps for the monsoon."
+          },
           "committed_at_word": null
         },
         {
@@ -3821,6 +5184,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0689",
+            "title": "Strydo Zip-Through Hoodie, Olive",
+            "brand": "Strydo",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1199,
+            "description": "Zip-Through hoodie by Strydo in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3840,6 +5213,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0689",
+            "title": "Strydo Zip-Through Hoodie, Olive",
+            "brand": "Strydo",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1199,
+            "description": "Zip-Through hoodie by Strydo in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3859,6 +5242,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0689",
+            "title": "Strydo Zip-Through Hoodie, Olive",
+            "brand": "Strydo",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1199,
+            "description": "Zip-Through hoodie by Strydo in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3878,6 +5271,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0689",
+            "title": "Strydo Zip-Through Hoodie, Olive",
+            "brand": "Strydo",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "S",
+            "price": 1199,
+            "description": "Zip-Through hoodie by Strydo in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         },
         {
@@ -3898,6 +5301,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0677",
+            "title": "Urbanyx Fleece Hoodie, Olive",
+            "brand": "Urbanyx",
+            "category": "hoodies",
+            "colour": "olive",
+            "size": "XS",
+            "price": 1249,
+            "description": "Fleece hoodie by Urbanyx in olive. Brushed fleece inside for winter mornings."
+          },
           "committed_at_word": null
         }
       ]
@@ -3937,6 +5350,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -3952,6 +5375,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0404",
+            "title": "Northweft Relaxed Jeans, Blue",
+            "brand": "Northweft",
+            "category": "jeans",
+            "colour": "blue",
+            "size": "30",
+            "price": 1699,
+            "description": "Relaxed jeans by Northweft in blue. Stretch denim that moves with you."
+          },
           "committed_at_word": null
         },
         {
@@ -3967,6 +5400,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0404",
+            "title": "Northweft Relaxed Jeans, Blue",
+            "brand": "Northweft",
+            "category": "jeans",
+            "colour": "blue",
+            "size": "30",
+            "price": 1699,
+            "description": "Relaxed jeans by Northweft in blue. Stretch denim that moves with you."
+          },
           "committed_at_word": null
         },
         {
@@ -3982,6 +5425,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0404",
+            "title": "Northweft Relaxed Jeans, Blue",
+            "brand": "Northweft",
+            "category": "jeans",
+            "colour": "blue",
+            "size": "30",
+            "price": 1699,
+            "description": "Relaxed jeans by Northweft in blue. Stretch denim that moves with you."
+          },
           "committed_at_word": null
         },
         {
@@ -3999,6 +5452,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0312",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "S",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4017,6 +5480,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0312",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "S",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4035,6 +5508,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0312",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "S",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4053,6 +5536,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0312",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "S",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4072,6 +5565,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0315",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "XL",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4091,6 +5594,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0315",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "XL",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4111,6 +5624,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0315",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "XL",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4130,6 +5653,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0315",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "XL",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4150,6 +5683,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0348",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "XL",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         }
       ]
@@ -4189,6 +5732,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -4204,6 +5757,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0968",
+            "title": "Pacevo Corduroy Cap, Navy",
+            "brand": "Pacevo",
+            "category": "caps",
+            "colour": "navy",
+            "size": NaN,
+            "price": 350,
+            "description": "Corduroy cap by Pacevo in navy. Breathable panels."
+          },
           "committed_at_word": null
         },
         {
@@ -4221,6 +5784,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0312",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "S",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4238,6 +5811,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0312",
+            "title": "Tanaro Mandarin Collar Shirt, Navy",
+            "brand": "Tanaro",
+            "category": "shirts",
+            "colour": "navy",
+            "size": "S",
+            "price": 899,
+            "description": "Mandarin Collar shirt by Tanaro in navy. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4256,6 +5839,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0346",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "M",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4274,6 +5867,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0346",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "M",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4293,6 +5896,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0346",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "M",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4313,6 +5926,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0346",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "M",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4333,6 +5956,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0347",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "L",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": null
         },
         {
@@ -4351,6 +5984,16 @@
           "is_committed": true,
           "just_committed": true,
           "committed_product": {
+            "product_id": "P0347",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "L",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
+          "top_candidate": {
             "product_id": "P0347",
             "title": "Northweft Corduroy Shirt, Blue",
             "brand": "Northweft",
@@ -4387,6 +6030,16 @@
             "price": 1699,
             "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
           },
+          "top_candidate": {
+            "product_id": "P0347",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "L",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
           "committed_at_word": 10
         },
         {
@@ -4405,6 +6058,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0347",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "L",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
+          "top_candidate": {
             "product_id": "P0347",
             "title": "Northweft Corduroy Shirt, Blue",
             "brand": "Northweft",
@@ -4434,6 +6097,16 @@
           "is_committed": true,
           "just_committed": false,
           "committed_product": {
+            "product_id": "P0347",
+            "title": "Northweft Corduroy Shirt, Blue",
+            "brand": "Northweft",
+            "category": "shirts",
+            "colour": "blue",
+            "size": "L",
+            "price": 1699,
+            "description": "Corduroy shirt by Northweft in blue. Smart enough for office, easy enough for weekends."
+          },
+          "top_candidate": {
             "product_id": "P0347",
             "title": "Northweft Corduroy Shirt, Blue",
             "brand": "Northweft",
@@ -4479,6 +6152,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0940",
+            "title": "Strydo Running Cap, Black",
+            "brand": "Strydo",
+            "category": "caps",
+            "colour": "black",
+            "size": NaN,
+            "price": 499,
+            "description": "Running cap by Strydo in black. Adjustable strap, one size fits most."
+          },
           "committed_at_word": null
         },
         {
@@ -4497,6 +6180,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0065",
+            "title": "Strydo Strata Running Shoes, White",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "white",
+            "size": "8",
+            "price": 2199,
+            "description": "Strata running shoes by Strydo in white. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -4516,6 +6209,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0065",
+            "title": "Strydo Strata Running Shoes, White",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "white",
+            "size": "8",
+            "price": 2199,
+            "description": "Strata running shoes by Strydo in white. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -4535,6 +6238,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0030",
+            "title": "Strydo Comet Running Shoes, Red",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "red",
+            "size": "11",
+            "price": 5399,
+            "description": "Comet running shoes by Strydo in red. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -4554,6 +6267,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0030",
+            "title": "Strydo Comet Running Shoes, Red",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "red",
+            "size": "11",
+            "price": 5399,
+            "description": "Comet running shoes by Strydo in red. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         },
         {
@@ -4574,6 +6297,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0009",
+            "title": "Strydo Surge 5 Running Shoes, Navy",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "navy",
+            "size": "11",
+            "price": 7599,
+            "description": "Surge running shoes by Strydo in navy. Grippy outsole for wet roads and park trails."
+          },
           "committed_at_word": null
         },
         {
@@ -4593,6 +6326,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0009",
+            "title": "Strydo Surge 5 Running Shoes, Navy",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "navy",
+            "size": "11",
+            "price": 7599,
+            "description": "Surge running shoes by Strydo in navy. Grippy outsole for wet roads and park trails."
+          },
           "committed_at_word": null
         },
         {
@@ -4613,6 +6356,16 @@
           "is_committed": false,
           "just_committed": false,
           "committed_product": null,
+          "top_candidate": {
+            "product_id": "P0040",
+            "title": "Strydo Comet Running Shoes, Blue",
+            "brand": "Strydo",
+            "category": "running shoes",
+            "colour": "blue",
+            "size": "11",
+            "price": 5399,
+            "description": "Comet running shoes by Strydo in blue. Light, breathable upper for tempo days."
+          },
           "committed_at_word": null
         }
       ]

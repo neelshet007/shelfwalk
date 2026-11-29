@@ -267,6 +267,10 @@ COLOUR_MAP = {
 CLOTHING_SIZE_MAP = {
     "extra small": "XS",
     "xs": "XS",
+    "excess": "XS",
+    "axes": "XS",
+    "axis": "XS",
+    "ax s": "XS",
     "small": "S",
     "chhota": "S",
     "medium": "M",
@@ -274,6 +278,7 @@ CLOTHING_SIZE_MAP = {
     "bada": "L",
     "extra large": "XL",
     "xl": "XL",
+    "excel": "XL",
     "double xl": "XXL",
     "double extra large": "XXL",
     "2xl": "XXL",
@@ -299,7 +304,7 @@ HINDI_NUMBERS = {
 }
 
 # ---------------------------------------------------------------------------
-# BRANDS
+# BRANDS & COMMON SPEECH PHONETICS
 # ---------------------------------------------------------------------------
 BRANDS = [
     "Audora", "Carrafel", "Horavo", "Kesar Loom", "Kudova", "Ledgerly",
@@ -307,14 +312,73 @@ BRANDS = [
     "Strydo", "Tanaro", "Tikkra", "Urbanyx", "Wavlo", "Zentrail"
 ]
 
+BRAND_SYNONYMS = {
+    # Tanaro
+    "tanaro": "Tanaro",
+    "tenero": "Tanaro",
+    "tenaro": "Tanaro",
+    "tanro": "Tanaro",
+
+    # Sonquil
+    "sonquil": "Sonquil",
+    "songquill": "Sonquil",
+    "sunquill": "Sonquil",
+
+    # Urbanyx
+    "urbanyx": "Urbanyx",
+    "urbanix": "Urbanyx",
+
+    # Strydo
+    "strydo": "Strydo",
+    "strido": "Strydo",
+
+    # Loomsy
+    "loomsy": "Loomsy",
+    "lumsy": "Loomsy",
+
+    # Pacevo
+    "pacevo": "Pacevo",
+    "pasevo": "Pacevo",
+
+    # Zentrail
+    "zentrail": "Zentrail",
+    "zen trail": "Zentrail",
+
+    # Carrafel
+    "carrafel": "Carrafel",
+    "carafel": "Carrafel",
+
+    # Kudova
+    "kudova": "Kudova",
+    "kudowa": "Kudova",
+
+    # Northweft
+    "northweft": "Northweft",
+    "north weft": "Northweft",
+
+    # Kesar Loom
+    "kesar loom": "Kesar Loom",
+    "kesarloom": "Kesar Loom",
+    "caesar loom": "Kesar Loom",
+
+    # Others
+    "audora": "Audora",
+    "horavo": "Horavo",
+    "ledgerly": "Ledgerly",
+    "mehrin": "Mehrin",
+    "packwise": "Packwise",
+    "tikkra": "Tikkra",
+    "wavlo": "Wavlo"
+}
+
 # ---------------------------------------------------------------------------
 # CORRECTION MARKERS
 # Words signaling the user is correcting an earlier stated attribute.
 # ---------------------------------------------------------------------------
 CORRECTION_MARKERS = [
-    "oops", "sorry", "wait", "i meant", "meant", "no wait",
+    "oops", "sorry", "wait", "wet", "weight", "i meant", "meant", "no wait",
     "no change that to", "change that to", "make that",
-    "actually", "or rather", "rather", "nahi", "matlab", "no no"
+    "actually", "or rather", "rather", "nahi", "matlab", "no no", "instead"
 ]
 
 # ---------------------------------------------------------------------------

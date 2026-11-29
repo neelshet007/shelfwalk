@@ -31,15 +31,15 @@ PRODUCTS = {row["product_id"]: row for row in df_cat.to_dict(orient="records")}
 PRESETS = {
     "preset-clean": {
         "title": "Clean Narrowing (Fast Early Commit)",
-        "text": "show me Sonquil headphones under 7500 in blue for my brother",
+        "text": "I want navy blue sneakers size 7 Loomsy under 4500 please",
         "tag": "clean",
         "description": "Progressively narrows until only 1 product remains, commits early at conversational closure."
     },
     "preset-correction": {
         "title": "Mid-Stream Correction (Safety Recovery)",
-        "text": "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for my dad",
+        "text": "Looking for black kurtas XS wait actually maroon Tanaro under 1500",
         "tag": "correction",
-        "description": "Refuses premature commitment when 'sorry, I meant' arrives, rewrites size to 9, and safely commits."
+        "description": "Refuses premature commitment when 'wait actually' arrives, rewrites colour to maroon, and safely commits to Tanaro XS."
     },
     "preset-late-constraint": {
         "title": "Late Constraint (Addition Trigger)",
@@ -80,6 +80,10 @@ def compute_trace(text: str, policy) -> list:
             committed_product = PRODUCTS.get(pid)
             committed_at = t
 
+        top_cand = None
+        if summary.get("candidates"):
+            top_cand = PRODUCTS.get(summary["candidates"][0]["product_id"])
+
         step_obj = {
             "t": t,
             "word": words[t - 1],
@@ -91,6 +95,7 @@ def compute_trace(text: str, policy) -> list:
             "is_committed": (committed_product is not None),
             "just_committed": (committed_at == t),
             "committed_product": committed_product,
+            "top_candidate": top_cand,
             "committed_at_word": committed_at
         }
         trace.append(step_obj)

@@ -35,6 +35,7 @@ from shelfwalk.lexicon import (
     NUMBER_WORDS,
     HINDI_NUMBERS,
     BRANDS,
+    BRAND_SYNONYMS,
     CORRECTION_MARKERS
 )
 from shelfwalk.numbers import parse_number
@@ -157,10 +158,12 @@ def extract_slots(words: List[str]) -> Dict[str, Any]:
     # 3. BRAND EXTRACTION
     # -----------------------------------------------------------------------
     brand_matches = []
-    for b in BRANDS:
-        pattern = rf"\b{re.escape(b.lower())}\b"
+    # Match brand synonyms and common speech mishearings
+    sorted_brand_terms = sorted(BRAND_SYNONYMS.keys(), key=len, reverse=True)
+    for b_term in sorted_brand_terms:
+        pattern = rf"\b{re.escape(b_term)}\b"
         for m in re.finditer(pattern, text_lower):
-            brand_matches.append((m.start(), b))
+            brand_matches.append((m.start(), BRAND_SYNONYMS[b_term]))
 
     if brand_matches:
         brand_matches.sort(key=lambda x: x[0])

@@ -143,7 +143,7 @@
     <!-- Streaming Input Card -->
     <div class="stream-card">
       <div class="input-row">
-        <input type="text" id="queryInput" placeholder="Enter shopper query..." value="show me Sonquil headphones under 7500 in blue for my brother">
+        <input type="text" id="queryInput" placeholder="Enter shopper query..." value="I want navy blue sneakers size 7 Loomsy under 4500 please">
         <button id="micBtn" class="mic-btn" onclick="toggleMicrophone()" title="Speech-to-Text Input">&#127908;</button>
         <button id="playBtn" class="btn" onclick="startStreaming()">Play Stream &#9654;</button>
         <button id="resetBtn" class="btn btn-secondary" onclick="resetStream()">Reset</button>
@@ -237,14 +237,15 @@
     let currentStep = 0;
     let streamWords = [];
     let activeTrace = null;
+    let hasCommitted = false;
 
     // Presets definition
     const PRESETS = {
       "preset-clean": {
-        text: "show me Sonquil headphones under 7500 in blue for my brother"
+        text: "I want navy blue sneakers size 7 Loomsy under 4500 please"
       },
       "preset-correction": {
-        text: "hi, I want jogging shoes in black size 10 only Pacevo. sorry, I meant size 9 for my dad"
+        text: "Looking for black kurtas XS wait actually maroon Tanaro under 1500"
       },
       "preset-late-constraint": {
         text: "show me Sonquil headphones under 7,500, also, in blue for my brother"
@@ -285,7 +286,7 @@
         document.getElementById('speedValue').innerText = `${e.target.value} ms/word`;
       });
 
-      renderTokens("show me Sonquil headphones under 7500 in blue for my brother");
+      renderTokens("I want navy blue sneakers size 7 Loomsy under 4500 please");
     }
 
     function setOfflineStatus() {
@@ -465,38 +466,59 @@
       }
 
       // 5. Update Commitment State
-      const isCommitted = data.is_committed || (data.should_commit && data.committed_product);
-      if (isCommitted && data.committed_product) {
-        const prod = data.committed_product;
-        const card = document.getElementById('productCard');
-        card.className = "product-card committed";
-        document.getElementById('commitBanner').style.display = "inline-flex";
-        document.getElementById('productTitle').innerText = prod.title || `${prod.brand} ${prod.category}`;
-        document.getElementById('prodBrand').innerText = `Brand: ${prod.brand || '-'}`;
-        document.getElementById('prodCat').innerText = `Category: ${prod.category || '-'}`;
-        document.getElementById('prodCol').innerText = `Colour: ${prod.colour || '-'}`;
-        document.getElementById('prodSize').innerText = `Size: ${prod.size || '-'}`;
-        document.getElementById('prodPrice').innerText = `\u20B9${prod.price || 0}`;
+      const isEarlyCommitted = data.is_committed || (data.should_commit && data.committed_product);
+      const isLastWord = (wordIdx === streamWords.length - 1);
 
-        const badge = document.getElementById('commitDecisionBadge');
-        badge.style.background = "#22c55e";
-        badge.style.color = "#0f172a";
-        badge.innerText = `COMMITTED @ WORD ${wordIdx + 1}`;
+      if (isEarlyCommitted && data.committed_product && !hasCommitted) {
+        hasCommitted = true;
+        renderProductCard(data.committed_product, `COMMITTED @ WORD ${wordIdx + 1}`, "#22c55e", wordIdx, true);
+      } else if (!hasCommitted && isLastWord && (data.top_candidate || data.committed_product)) {
+        hasCommitted = true;
+        const prod = data.top_candidate || data.committed_product;
+        renderProductCard(prod, `FINAL COMMIT @ WORD ${wordIdx + 1}`, "#38bdf8", wordIdx, false);
+      }
+    }
 
-        // Mark word
-        const tokEl = document.getElementById(`token-${wordIdx}`);
-        if (tokEl && !tokEl.classList.contains('committed-word')) {
-          tokEl.classList.add('committed-word');
-        }
+    function renderProductCard(prod, badgeText, badgeColor, wordIdx, isEarly) {
+      const card = document.getElementById('productCard');
+      card.className = "product-card committed";
+      const banner = document.getElementById('commitBanner');
+      banner.style.display = "inline-flex";
+      banner.innerText = isEarly ? "\u2714 COMMITTED EARLY (SAFE)" : "\u2714 FINAL PRODUCT LOCKED (ON FINISH)";
+      banner.style.background = isEarly ? "rgba(34, 197, 94, 0.2)" : "rgba(56, 189, 248, 0.2)";
+      banner.style.color = isEarly ? "#22c55e" : "#38bdf8";
 
-        // Words saved
-        const total = streamWords.length;
-        const saved = total - (wordIdx + 1);
-        const savedBadge = document.getElementById('wordsSavedBadge');
-        if (saved > 0) {
-          savedBadge.style.display = "block";
-          savedBadge.innerText = `\u26A1 Words Saved: ${saved} of ${total} (${Math.round((saved / total) * 100)}% earliness)`;
-        }
+      document.getElementById('productTitle').innerText = prod.title || `${prod.brand} ${prod.category}`;
+      document.getElementById('prodBrand').innerText = `Brand: ${prod.brand || '-'}`;
+      document.getElementById('prodCat').innerText = `Category: ${prod.category || '-'}`;
+      document.getElementById('prodCol').innerText = `Colour: ${prod.colour || '-'}`;
+      document.getElementById('prodSize').innerText = `Size: ${prod.size || '-'}`;
+      document.getElementById('prodPrice').innerText = `\u20B9${prod.price || 0}`;
+
+      const badge = document.getElementById('commitDecisionBadge');
+      badge.style.background = badgeColor;
+      badge.style.color = "#0f172a";
+      badge.innerText = badgeText;
+
+      // Mark word
+      const tokEl = document.getElementById(`token-${wordIdx}`);
+      if (tokEl && !tokEl.classList.contains('committed-word')) {
+        tokEl.classList.add('committed-word');
+      }
+
+      // Words saved
+      const total = streamWords.length;
+      const saved = total - (wordIdx + 1);
+      const savedBadge = document.getElementById('wordsSavedBadge');
+      savedBadge.style.display = "block";
+      if (saved > 0) {
+        savedBadge.innerText = `\u26A1 Words Saved: ${saved} of ${total} (${Math.round((saved / total) * 100)}% earliness)`;
+        savedBadge.style.background = "rgba(34, 197, 94, 0.2)";
+        savedBadge.style.color = "#22c55e";
+      } else {
+        savedBadge.innerText = `\u2714 Verified: Final product committed at last word (${total} of ${total})`;
+        savedBadge.style.background = "rgba(56, 189, 248, 0.15)";
+        savedBadge.style.color = "#38bdf8";
       }
     }
 
@@ -513,6 +535,7 @@
 
     function resetStream() {
       if (streamTimer) clearTimeout(streamTimer);
+      hasCommitted = false;
       document.getElementById('playBtn').innerText = "Play Stream \u25B6";
       document.getElementById('playBtn').disabled = false;
 
