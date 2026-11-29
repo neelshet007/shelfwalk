@@ -58,6 +58,12 @@ def index():
     return send_from_directory(DEMO_DIR, "index.html")
 
 
+@app.route("/slides")
+def presentation_slides():
+    """Serve presentation slide deck."""
+    return send_from_directory(HERE, "slides.html")
+
+
 @app.route("/demo/<path:path>")
 def static_demo(path):
     """Serve static demo files."""
